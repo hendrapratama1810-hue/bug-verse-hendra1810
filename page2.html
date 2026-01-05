@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUG VERSE 1.0</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#000;
+    color:#fff;
+    overflow:hidden;
+}
+
+/* BACKGROUND GEOMETRIC RINGAN */
+.bg{
+    position:fixed;
+    inset:0;
+    background:
+        repeating-linear-gradient(
+            60deg,
+            #00ffcc22,
+            #00ffcc22 12px,
+            transparent 12px,
+            transparent 24px
+        ),
+        repeating-linear-gradient(
+            -60deg,
+            #ff00ff22,
+            #ff00ff22 12px,
+            transparent 12px,
+            transparent 24px
+        );
+    animation: move 30s linear infinite;
+    filter: blur(4px);
+    z-index:-1;
+}
+
+@keyframes move{
+    from{ background-position:0 0, 0 0; }
+    to{ background-position:300px 300px, -300px -300px; }
+}
+
+/* CONTAINER */
+.box{
+    width:320px;
+    background:rgba(0,0,0,0.7);
+    padding:25px;
+    border-radius:14px;
+    text-align:center;
+}
+
+h1{
+    font-size:18px;
+    margin-bottom:15px;
+    letter-spacing:1px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:6px;
+    background:#111;
+    color:#fff;
+}
+
+/* BUTTONS */
+.btn{
+    width:100%;
+    padding:10px;
+    margin:6px 0;
+    border:none;
+    border-radius:6px;
+    background:#00ffcc;
+    color:#000;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.btn:hover{
+    opacity:0.85;
+}
+
+.btn.red{
+    background:#ff004c;
+    color:#fff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="box">
+    <h1>WELCOME TO BUG VERSE 1.0</h1>
+
+    <input placeholder="Masukkan No : +62 888-..">
+
+    <button class="btn">Verse Crash</button>
+    <button class="btn">Verse Delay</button>
+    <button class="btn">Verse Force Close</button>
+    <button class="btn red">Verse Reset 😈</button>
+</div>
+
+</body>
+</html>
